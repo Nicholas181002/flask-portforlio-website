@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nicholas | IT Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">NICHOLAS.DEV</div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <p class="subtitle">HELLO, I'M NICHOLAS</p>
+
+        <h1>Aspiring Cloud & DevOps Engineer</h1>
+
+        <p>
+            Building my technical foundation in Linux,
+            networking, automation and cloud infrastructure.
+        </p>
+
+        <a class="button" href="#projects">
+            Explore My Projects
+        </a>
+    </header>
+
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            I am a career switcher transitioning from the
+            Food and Beverage industry into technology.
+            I am currently pursuing the Cloud Support and
+            DevOps programme by Generation Singapore
+            and Temasek Polytechnic.
+        </p>
+
+        <p>
+            My interests include Linux administration,
+            networking, cloud computing, infrastructure
+            automation and software development.
+            I am committed to continuous learning and
+            developing practical technical skills.
+        </p>
+
+    </section>
+
+    <section id="skills">
+
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+
+            {% for skill in skills %}
+
+                <span>{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="project-grid">
+
+            {% for project in projects %}
+
+                <article class="project-card">
+
+                    <span class="status">
+                        {{ project.status }}
+                    </span>
+
+                    <h3>{{ project.name }}</h3>
+
+                    <p>{{ project.description }}</p>
+
+                    <p class="tools">
+                        {{ project.tools }}
+                    </p>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section id="experience">
+
+        <h2>Professional Experience</h2>
+
+        <article class="experience-card">
+
+            <h3>Food & Beverage Operations</h3>
+
+            <p>
+                Previous experience in customer service,
+                team coordination, daily operations,
+                inventory management and problem-solving
+                in fast-paced environments.
+            </p>
+
+        </article>
+
+        <article class="experience-card">
+
+            <h3>Cloud Support & DevOps Programme</h3>
+
+            <p>
+                Generation Singapore and Temasek Polytechnic
+            </p>
+
+            <p>
+                Developing practical skills in Linux,
+                Python, networking, cloud infrastructure
+                and automation.
+            </p>
+
+        </article>
+
+    </section>
+
+    <section id="contact">
+
+        <h2>Contact Me</h2>
+
+        <p>
+            Open to entry-level opportunities in IT,
+            Cloud Support, DevOps, Infrastructure
+            and Systems Administration.
+        </p>
+
+        <!-- Add your LinkedIn and GitHub links here -->
+
+    </section>
+
+    <footer>
+        <p>2026 Nicholas | Built with Python and Flask</p>
+        <p>Hosted on PythonAnywhere</p>
+    </footer>
+
+</body>
+
+</html>
