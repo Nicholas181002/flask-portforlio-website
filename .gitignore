@@ -1,7 +1,14 @@
 gitignore
 
+venv/
+.venv/
 __pycache__/
 *.pyc
 .env
-.venv/
-venv/
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+instance/
+*.log
+secret_key.txt

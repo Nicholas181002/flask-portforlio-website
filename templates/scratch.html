@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Scratch — Nicholas{% endblock %}
+{% block content %}
+<main class="form-page"><div class="scratch-card"><p class="eyebrow">SCRATCH PAGE</p><h1>Notes &amp; comments.</h1><p>A separate space for visitors to leave feedback and thoughts.</p>{% if current_user.is_authenticated %}<form method="POST" class="comment-form"><label for="body">Your comment</label><textarea id="body" name="body" rows="5" maxlength="1000" required placeholder="Write a comment..."></textarea><button class="button button-light" type="submit">Post comment →</button></form>{% else %}<div class="login-prompt"><p>You must be logged in to post a comment.</p><a class="button button-outline" href="{{ url_for('login') }}">Log in</a></div>{% endif %}<div class="comments">{% for comment in comments %}<article class="comment"><div><strong>{{ comment.author }}</strong><span>{{ comment.created_at.strftime('%d %b %Y') }}</span></div><p>{{ comment.body }}</p></article>{% else %}<p class="empty-state">No comments yet.</p>{% endfor %}</div></div></main>
+{% endblock %}

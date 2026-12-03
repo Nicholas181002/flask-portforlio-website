@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nicholas — Cloud & DevOps{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="site-nav">
+        <a class="brand" href="{{ url_for('home') }}">nicholas<span>.</span>dev</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}#about">About</a>
+            <a href="{{ url_for('home') }}#work">Work</a>
+            <a href="{{ url_for('home') }}#experience">Experience</a>
+            <a href="{{ url_for('home') }}#contact">Contact</a>
+            <a href="{{ url_for('scratch') }}">Scratch</a>
+        </div>
+        <div class="nav-action">
+            {% if current_user.is_authenticated %}
+                <a class="button button-small" href="{{ url_for('logout') }}">Log out</a>
+            {% else %}
+                <a class="button button-small" href="{{ url_for('login') }}">Log in</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-wrap">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <p>© 2026 Nicholas Goh</p>
+        <p>Built with Python & Flask</p>
+    </footer>
+</body>
+</html>
